@@ -18,6 +18,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed', 
+            'role' => 'required|string|in:admin,university_head,graduate'
         ]);
 
         // إنشاء المستخدم في قاعدة البيانات
@@ -25,6 +26,7 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => $request->role,
         ]);
 
         return response()->json([
@@ -59,6 +61,15 @@ class AuthController extends Controller
             'message' => 'Login successful',
             'token' => $token,
             'user' => $user
+        ]);
+    }
+    // تسجيل الخروج (حذف التوكن)
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Logged out successfully'
         ]);
     }
 }
