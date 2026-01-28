@@ -18,6 +18,15 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'specialization_id',
+        'graduation_year',
+        'national_id',
+        'mobile',
+        'address',
+        'grade',
+        'percentage',
+        'total_score',
     ];
 
     /**
